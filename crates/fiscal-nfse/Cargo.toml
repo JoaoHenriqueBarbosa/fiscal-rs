@@ -2,7 +2,7 @@
 name = "fiscal-nfse"
 version = "0.1.2"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.88"
 description = "NFS-e Nacional (DPS 1.01, SEFIN) — tipos e builder para a Declaração de Prestação de Serviço"
 license = "MIT"
 repository = "https://github.com/JoaoHenriqueBarbosa/fiscal-rs"

@@ -2,7 +2,7 @@
 name = "fiscal-nfse-mun"
 version = "0.1.1"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.88"
 description = "NFS-e municipal (ABRASF + sistemas próprios) — interface padrão por provedor"
 license = "MIT"
 repository = "https://github.com/tfiliano/fiscal-rs"

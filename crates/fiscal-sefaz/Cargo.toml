@@ -2,7 +2,7 @@
 name = "fiscal-sefaz"
 version = "0.7.1"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.88"
 description = "SEFAZ URLs, request builders, response parsers, and async client for Brazilian fiscal documents"
 license = "MIT"
 repository = "https://github.com/JoaoHenriqueBarbosa/fiscal-rs"

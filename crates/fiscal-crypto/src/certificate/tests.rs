@@ -527,7 +527,7 @@ fn sign_xml_sha256_verify_roundtrip() {
     use rsa::pkcs1v15::Pkcs1v15Sign;
 
     // Parse private key and extract public key
-    let private_key = rsa::RsaPrivateKey::from_pkcs8_pem(&cert_data.private_key).unwrap();
+    let private_key = rsa::PrivateKey::from_pkcs8_pem(&cert_data.private_key).unwrap();
     let pubkey = private_key.to_public_key();
 
     // SHA-256 DigestInfo prefix
@@ -579,7 +579,7 @@ fn signature_value_sha1_fixed_vector() {
     // Verify the signature cryptographically using the cert's public key
     use pkcs8::DecodePrivateKey as _;
     use rsa::pkcs1v15::Pkcs1v15Sign;
-    let private_key = rsa::RsaPrivateKey::from_pkcs8_pem(&cert_data.private_key).unwrap();
+    let private_key = rsa::PrivateKey::from_pkcs8_pem(&cert_data.private_key).unwrap();
     let pubkey = private_key.to_public_key();
 
     // Get the canonical SignedInfo

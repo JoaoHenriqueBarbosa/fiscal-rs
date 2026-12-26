@@ -294,7 +294,7 @@ mod sign_xml {
         let signature_bytes = BASE64.decode(&signed[sigval_start..sigval_end]).unwrap();
 
         // Get public key from private key
-        let private_key = rsa::RsaPrivateKey::from_pkcs8_pem(&cert_data.private_key).unwrap();
+        let private_key = rsa::PrivateKey::from_pkcs8_pem(&cert_data.private_key).unwrap();
         let pubkey = private_key.to_public_key();
 
         // SHA-1 DigestInfo prefix

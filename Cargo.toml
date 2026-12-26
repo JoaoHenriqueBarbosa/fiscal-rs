@@ -19,7 +19,7 @@ resolver = "2"
 name = "fiscal"
 version = "0.8.1"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.88"
 description = "Brazilian fiscal document library (NF-e/NFC-e) — Rust port of sped-nfe"
 license = "MIT"
 repository = "https://github.com/JoaoHenriqueBarbosa/fiscal-rs"
@@ -40,8 +40,8 @@ insta = { version = "1", features = ["yaml"] }
 chrono = { version = "0.4", features = ["serde"] }
 serde_json = "1"
 divan = "0.1"
-rsa = "0.9"
-pkcs8 = "0.10"
+rsa = { version = "0.10", features = ["pkcs1v15"] }
+pkcs8 = "0.11"
 tokio = { version = "1", features = ["full"] }
 sha1 = "0.10"
 base64 = "0.22"

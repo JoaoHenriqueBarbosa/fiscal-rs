@@ -101,16 +101,16 @@ pub fn get_certificate_info(
     let cert = x509_cert::Certificate::from_der(&parsed.cert)
         .map_err(|e| FiscalError::Certificate(format!("Failed to parse certificate: {e}")))?;
 
-    let common_name = extract_cn_from_name(&cert.tbs_certificate.subject);
-    let issuer = extract_cn_from_name(&cert.tbs_certificate.issuer);
+    let tbs = cert.tbs_certificate();
+    let common_name = extract_cn_from_name(tbs.subject());
+    let issuer = extract_cn_from_name(tbs.issuer());
 
-    let valid_from = x509_time_to_naive_date(&cert.tbs_certificate.validity.not_before)?;
-    let valid_until = x509_time_to_naive_date(&cert.tbs_certificate.validity.not_after)?;
+    let valid_from = x509_time_to_naive_date(&tbs.validity().not_before)?;
+    let valid_until = x509_time_to_naive_date(&tbs.validity().not_after)?;
 
     // Serial number — format as hex string
-    let serial_number = cert
-        .tbs_certificate
-        .serial_number
+    let serial_number = tbs
+        .serial_number()
         .as_bytes()
         .iter()
         .map(|b| format!("{b:02X}"))
@@ -157,14 +157,10 @@ fn wrap_base64(s: &str) -> String {
 
 /// Extract the Common Name (CN) from an X.500 Name (RDN sequence).
 fn extract_cn_from_name(name: &x509_cert::name::Name) -> String {
-    // In x509-cert 0.2, Name wraps a Vec<RelativeDistinguishedName>
-    for rdn in &name.0 {
-        for attr in rdn.0.as_slice() {
-            if attr.oid.to_string() == "2.5.4.3" {
-                // Try to extract the string value from the attribute value bytes
-                if let Ok(value) = std::str::from_utf8(attr.value.value()) {
-                    return value.to_string();
-                }
+    for attr in name.iter() {
+        if attr.oid.to_string() == "2.5.4.3" {
+            if let Ok(value) = std::str::from_utf8(attr.value.value()) {
+                return value.to_string();
             }
         }
     }
